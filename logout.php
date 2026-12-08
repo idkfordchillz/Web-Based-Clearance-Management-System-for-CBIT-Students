@@ -1,5 +1,3 @@
-<?php
-require 'includes/auth.php';
-session_destroy();
-header('Location: /cbit_clearance/login.php');
-exit;
+<?php require 'includes/core.php';
+if(user())log_act('LOGOUT');
+$_SESSION=[]; session_destroy(); header('Location: login.php');
